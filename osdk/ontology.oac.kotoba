@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-ao
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.aoportableorganism.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-ao")
+  (:iri-base "https://itonami.cloud/ns/ao-portable-organism#")
+
+  (class :ao-portable-organism/OrganismIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:ao-portable-organism/DomainGovernedArtifact])
+    (:primary-key :ao-portable-organism/entityId)
+    (:required [:ao-portable-organism/entityId :ao-portable-organism/durableId :ao-portable-organism/dormant :ao-portable-organism/familyId :ao-portable-organism/lastDormancyTransition])
+    (:invariant "durableId must be non-nil and unique; dormancy transitions must not alter the durableId.")
+    (:meaning "Guards that an AO's durableId remains stable across all incarnations and dormancy transitions."))
+
+  (class :ao-portable-organism/IncarnationLease
+    (:extends [:kotoba/Resource])
+    (:implements [:ao-portable-organism/DomainGovernedArtifact])
+    (:primary-key :ao-portable-organism/entityId)
+    (:required [:ao-portable-organism/entityId :ao-portable-organism/leaseToken :ao-portable-organism/wellbecoming :ao-portable-organism/successionSequence :ao-portable-organism/issuedAt :ao-portable-organism/expiresAt])
+    (:invariant "At most one IncarnationLease with expiresAt > now-ms may exist for a given durableId.")
+    (:meaning "Ensures only one active incarnation lease exists per AO at any point in time."))
+
+  (class :ao-portable-organism/EvolutionGate
+    (:extends [:kotoba/Resource])
+    (:implements [:ao-portable-organism/DomainGovernedArtifact])
+    (:primary-key :ao-portable-organism/entityId)
+    (:required [:ao-portable-organism/entityId :ao-portable-organism/gateStatus :ao-portable-organism/writeAuthorityGranted :ao-portable-organism/definitionHash :ao-portable-organism/evaluatedAt])
+    (:invariant "RepositoryAuthority.grantedAt must be non-nil only when the holdingLease references an AO-type organism.")
+    (:meaning "Enforces that repository write authority is held exclusively by an AO and never by yakuwari or agent."))
+
+  (class :ao-portable-organism/ResidencyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:ao-portable-organism/DomainGovernedArtifact])
+    (:primary-key :ao-portable-organism/entityId)
+    (:required [:ao-portable-organism/entityId :ao-portable-organism/residencyNode :ao-portable-organism/resident :ao-portable-organism/latencyProfile :ao-portable-organism/costTier])
+    (:invariant "ResidencyRecord.resident must not be mutated without a corresponding update to latencyProfile and costTier.")
+    (:meaning "Guards that residency changes never affect authority, latency, or cost classification independently."))
+
+  (class :ao-portable-organism/SelfJudgmentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:ao-portable-organism/DomainGovernedArtifact])
+    (:primary-key :ao-portable-organism/entityId)
+    (:required [:ao-portable-organism/entityId :ao-portable-organism/judgmentType :ao-portable-organism/outcome :ao-portable-organism/confidenceScore :ao-portable-organism/judgedAt])
+    (:invariant "Once IncarnationLease.wellbecoming is true for a successionSequence, it must remain true for all subsequent sequences in that incarnation.")
+    (:meaning "Ensures wellbecoming status is monotonically non-decreasing within a single incarnation."))
+
+  (class :ao-portable-organism/RepositoryAuthority
+    (:extends [:kotoba/Resource])
+    (:implements [:ao-portable-organism/DomainGovernedArtifact])
+    (:primary-key :ao-portable-organism/entityId)
+    (:required [:ao-portable-organism/entityId :ao-portable-organism/repositoryRef :ao-portable-organism/branchPattern :ao-portable-organism/mergeEnabled :ao-portable-organism/grantedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Encapsulates the git write authority held exclusively by an AO, including branch and merge permissions."))
+
+  (relation :ao-portable-organism/organismHasIdentity
+    (:from :ao-portable-organism/OrganismIdentity)
+    (:to :ao-portable-organism/IncarnationLease)
+    (:foreign-key :ao-portable-organism/entityId))
+
+  (relation :ao-portable-organism/leaseGatesEvolution
+    (:from :ao-portable-organism/IncarnationLease)
+    (:to :ao-portable-organism/EvolutionGate)
+    (:foreign-key :ao-portable-organism/entityId))
+
+  (relation :ao-portable-organism/identityResidesOn
+    (:from :ao-portable-organism/OrganismIdentity)
+    (:to :ao-portable-organism/ResidencyRecord)
+    (:foreign-key :ao-portable-organism/entityId))
+
+  (relation :ao-portable-organism/identitySubjectToJudgment
+    (:from :ao-portable-organism/OrganismIdentity)
+    (:to :ao-portable-organism/SelfJudgmentRecord)
+    (:foreign-key :ao-portable-organism/entityId))
+
+  (relation :ao-portable-organism/leaseHoldsAuthority
+    (:from :ao-portable-organism/IncarnationLease)
+    (:to :ao-portable-organism/RepositoryAuthority)
+    (:foreign-key :ao-portable-organism/entityId))
+
+  (action :ao-portable-organism/grant-incarnation-lease
+    (:target :ao-portable-organism/IncarnationLease)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new incarnation lease to an AO, establishing wellbecoming eligibility and succession position."))
+
+  (action :ao-portable-organism/evaluate-evolution-gate
+    (:target :ao-portable-organism/EvolutionGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assesses whether a self-evolution proposal passes the gate and may receive git write authority."))
+
+  (action :ao-portable-organism/revoke-repository-authority
+    (:target :ao-portable-organism/RepositoryAuthority)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Withdraws git write authority from an AO's repository access, typically upon lease expiry or dormancy."))
+
+  (action :ao-portable-organism/record-self-judgment
+    (:target :ao-portable-organism/SelfJudgmentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Logs a self-judgment event for an AO or yakuwari, capturing outcome and confidence without requiring a lease."))
+
+  (action :ao-portable-organism/update-residency-profile
+    (:target :ao-portable-organism/ResidencyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the residency node, latency profile, and cost tier for an organism on murakumo."))
+
+)
