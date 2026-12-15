@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ao-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAo",
+  "ontologySha256": "ee6d4826cc60cae425c3548e528614545e6273f497ed569f466252ea5a8b3205",
+  "ontologyMetadataSha256": "4031b03351bf49153f0347dc7f652f98b32d86d5e5613fa1d5e51e7afd645252",
+  "sdkTreeSha256": "2b676447c5b59f18d094f35b07f96e4ff367e8e5f788b485e27d413938657603",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ad477b4c8fc14cfd4e92644bfe1f773dbc84ccbb922a0140464e9ff4e79638a9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "df493e15fca3f1807dcf30c81706b7651fab89f7ad48964f6697d6fcabbab08f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "9b48b283cfc2f9fa0a62d8d31eed5da93932fa37d1f365626bf55650b23581d6"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateEvolutionGate.ts",
+      "sha256": "79ddd5ef5c1c56779c3081ba7699554da36da43defe38d7ac691ec2ab047ac71"
+    },
+    {
+      "path": "sdk/ontology/actions/grantIncarnationLease.ts",
+      "sha256": "79fcd731e2f355b40d532ced7ef676e487d29f919bd1c29f6f6d70b215166c11"
+    },
+    {
+      "path": "sdk/ontology/actions/recordSelfJudgment.ts",
+      "sha256": "780e764d99be0267d5b6188fa2f2a2d1dc35139e8109f2792c3ead7fca99df66"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeRepositoryAuthority.ts",
+      "sha256": "ef218b76ab53e1469a0af2b36ef15bd6375b23383447cb29f3cd631d9af969a2"
+    },
+    {
+      "path": "sdk/ontology/actions/updateResidencyProfile.ts",
+      "sha256": "004353aaca4bbc3aa5db5bbdf6626937b45463af2fda06194f90df541b29a8cd"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c34e6a38d42fa7dcee6634f720558fcc74a67875d8c5cb30de09897050012c2b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "1f555ca22e81f902ed7fe91c3913d92e90b1b08d44cfce802adbe12522b3ee4a"
+    },
+    {
+      "path": "sdk/ontology/objects/EvolutionGate.ts",
+      "sha256": "b46a02773991bdf2d6d3bafebb7534ee53e677b3a6cc9dc082da92a166cd663f"
+    },
+    {
+      "path": "sdk/ontology/objects/IncarnationLease.ts",
+      "sha256": "aae4de0c1be57ea6e941a2e508de6cd0f5e6c423f15b6390406dafcf6a3f92e5"
+    },
+    {
+      "path": "sdk/ontology/objects/OrganismIdentity.ts",
+      "sha256": "9d0bc9396d46b0343bf371149b3fbb51ca3e7958084c573d0ca0a90924aa46e1"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAuthority.ts",
+      "sha256": "409c497a2dad074cd11398043417e2e80796517638e7c6412b3cf97b36568e58"
+    },
+    {
+      "path": "sdk/ontology/objects/ResidencyRecord.ts",
+      "sha256": "4fd709fe4bda037faa355eca5172443c82e4656a583c34d0d0015d6d53914e29"
+    },
+    {
+      "path": "sdk/ontology/objects/SelfJudgmentRecord.ts",
+      "sha256": "122a374a2bab4d8d84ead64c5a3a0d1f1d4058692f1f881262a69a1867bc4740"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
