@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace revokeRepositoryAuthority {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    branchPattern: {
-      displayName: 'BranchPattern';
+    authorityLevel: {
+      displayName: 'AuthorityLevel';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -50,20 +56,38 @@ export namespace revokeRepositoryAuthority {
     grantedAt: {
       displayName: 'GrantedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    mergeEnabled: {
-      displayName: 'MergeEnabled';
+    isRevoked: {
+      displayName: 'IsRevoked';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    repositoryRef: {
-      displayName: 'RepositoryRef';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositorySlug: {
+      displayName: 'RepositorySlug';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    revokedAt: {
+      displayName: 'RevokedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +104,12 @@ export namespace revokeRepositoryAuthority {
   };
 
   /**
-   * Withdraws git write authority from an AO's repository access, typically upon lease expiry or dormancy.
+   * Revokes commit/push/merge authority from an organism over its repository.
    */
   export interface Params {
-    readonly branchPattern: ActionParam.PrimitiveType<'string'>;
+    readonly authorityLevel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +121,17 @@ export namespace revokeRepositoryAuthority {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grantedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly grantedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly mergeEnabled: ActionParam.PrimitiveType<'boolean'>;
+    readonly isRevoked?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly repositoryRef: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositorySlug: ActionParam.PrimitiveType<'string'>;
+
+    readonly revokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace revokeRepositoryAuthority {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Withdraws git write authority from an AO's repository access, typically upon lease expiry or dormancy.
+     * Revokes commit/push/merge authority from an organism over its repository.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: revokeRepositoryAuthority.Params,
@@ -124,28 +156,32 @@ export namespace revokeRepositoryAuthority {
 }
 
 /**
- * Withdraws git write authority from an AO's repository access, typically upon lease expiry or dormancy.
+ * Revokes commit/push/merge authority from an organism over its repository.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} branchPattern
+ * @param {ActionParam.PrimitiveType<"string">} authorityLevel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [grantedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} mergeEnabled
- * @param {ActionParam.PrimitiveType<"string">} repositoryRef
+ * @param {ActionParam.PrimitiveType<"timestamp">} grantedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRevoked]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} repositorySlug
+ * @param {ActionParam.PrimitiveType<"timestamp">} [revokedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface revokeRepositoryAuthority extends ActionDefinition<revokeRepositoryAuthority.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'revokeRepositoryAuthority';
-    description: "Withdraws git write authority from an AO's repository access, typically upon lease expiry or dormancy.";
+    description: 'Revokes commit/push/merge authority from an organism over its repository.';
     displayName: 'Revoke Repository Authority';
     modifiedEntities: {
       RepositoryAuthority: {

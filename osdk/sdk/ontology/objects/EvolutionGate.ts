@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IncarnationLease } from './IncarnationLease.js';
+import type { SelfJudgmentRecord } from './SelfJudgmentRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +18,38 @@ import type {
 
 export namespace EvolutionGate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'definitionHash'
     | 'egressPermitted'
     | 'entityId'
-    | 'evaluatedAt'
     | 'executionMode'
     | 'gateStatus'
     | 'governanceStatus'
+    | 'lastEvaluatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'statusLabel'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'writeAuthorityGranted';
+    | 'validationDigest';
 
   export interface Links {
     readonly gatingLease: $SingleLinkAccessor<IncarnationLease>;
+    readonly judgments: SelfJudgmentRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DefinitionHash'
+     *   display name: 'CreatedAt'
      */
-    readonly definitionHash: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +62,6 @@ export namespace EvolutionGate {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvaluatedAt'
-     */
-    readonly evaluatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,6 +83,30 @@ export namespace EvolutionGate {
     /**
      *   property status: active
      *
+     *   display name: 'LastEvaluatedAt'
+     */
+    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StatusLabel'
+     */
+    readonly statusLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -94,12 +116,6 @@ export namespace EvolutionGate {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WriteAuthorityGranted'
-     */
-    readonly writeAuthorityGranted: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +146,7 @@ export interface EvolutionGate extends $ObjectTypeDefinition {
     strictProps: EvolutionGate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EvolutionGate';
-    description: 'Record of a self-evolution event where the AO modifies its own definition and exercises git write authority.';
+    description: 'Gate controlling whether an organism may proceed through a self-evolution cycle.';
     displayName: 'Evolution Gate';
     icon: {
       type: 'blueprint';
@@ -139,13 +155,14 @@ export interface EvolutionGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       gatingLease: $ObjectMetadata.Link<IncarnationLease, false>;
+      judgments: $ObjectMetadata.Link<SelfJudgmentRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +171,15 @@ export interface EvolutionGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DefinitionHash'
+       *   display name: 'CreatedAt'
        */
-      definitionHash: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +192,6 @@ export interface EvolutionGate extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvaluatedAt'
-       */
-      evaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,6 +213,30 @@ export interface EvolutionGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastEvaluatedAt'
+       */
+      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StatusLabel'
+       */
+      statusLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -211,12 +246,6 @@ export interface EvolutionGate extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WriteAuthorityGranted'
-       */
-      writeAuthorityGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.EvolutionGate';
     status: 'ACTIVE';

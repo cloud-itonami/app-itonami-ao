@@ -2,8 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { IncarnationLease } from './IncarnationLease.js';
+import type { RepositoryAuthority } from './RepositoryAuthority.js';
 import type { ResidencyRecord } from './ResidencyRecord.js';
-import type { SelfJudgmentRecord } from './SelfJudgmentRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,25 +21,37 @@ import type {
 
 export namespace OrganismIdentity {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dormant'
-    | 'durableId'
+    | 'creationTimestamp'
+    | 'dormancyStartedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'familyId'
+    | 'familyMembership'
     | 'governanceStatus'
-    | 'lastDormancyTransition'
+    | 'isDormant'
+    | 'ontologyVerificationState'
+    | 'organismName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly incarnationLeases: IncarnationLease.ObjectSet;
-    readonly judgmentRecords: SelfJudgmentRecord.ObjectSet;
+    readonly authorities: RepositoryAuthority.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly leases: IncarnationLease.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly residencyRecords: ResidencyRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,15 +61,15 @@ export namespace OrganismIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'Dormant'
+     *   display name: 'CreationTimestamp'
      */
-    readonly dormant: $PropType['boolean'] | undefined;
+    readonly creationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DurableId'
+     *   display name: 'DormancyStartedAt'
      */
-    readonly durableId: $PropType['string'] | undefined;
+    readonly dormancyStartedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +91,9 @@ export namespace OrganismIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'FamilyId'
+     *   display name: 'FamilyMembership'
      */
-    readonly familyId: $PropType['string'] | undefined;
+    readonly familyMembership: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +103,27 @@ export namespace OrganismIdentity {
     /**
      *   property status: active
      *
-     *   display name: 'LastDormancyTransition'
+     *   display name: 'IsDormant'
      */
-    readonly lastDormancyTransition: $PropType['timestamp'] | undefined;
+    readonly isDormant: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OrganismName'
+     */
+    readonly organismName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -135,7 +167,7 @@ export interface OrganismIdentity extends $ObjectTypeDefinition {
     requiredProps: 'entityId';
     apiName: 'OrganismIdentity';
     description: 'Durable identity record for an artificial organism, encoding dormancy state and family membership.';
-    displayName: 'AO Identity';
+    displayName: 'Organism Identity';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,14 +175,16 @@ export interface OrganismIdentity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      incarnationLeases: $ObjectMetadata.Link<IncarnationLease, true>;
-      judgmentRecords: $ObjectMetadata.Link<SelfJudgmentRecord, true>;
+      authorities: $ObjectMetadata.Link<RepositoryAuthority, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      leases: $ObjectMetadata.Link<IncarnationLease, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       residencyRecords: $ObjectMetadata.Link<ResidencyRecord, true>;
     };
     pluralDisplayName: '';
@@ -160,21 +194,27 @@ export interface OrganismIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Dormant'
+       *   display name: 'CreationTimestamp'
        */
-      dormant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      creationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DurableId'
+       *   display name: 'DormancyStartedAt'
        */
-      durableId: $PropertyDef<'string', 'nullable', 'single'>;
+      dormancyStartedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +236,9 @@ export interface OrganismIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FamilyId'
+       *   display name: 'FamilyMembership'
        */
-      familyId: $PropertyDef<'string', 'nullable', 'single'>;
+      familyMembership: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,9 +248,27 @@ export interface OrganismIdentity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastDormancyTransition'
+       *   display name: 'IsDormant'
        */
-      lastDormancyTransition: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isDormant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OrganismName'
+       */
+      organismName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

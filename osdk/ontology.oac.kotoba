@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.aoportableorganism.ontology
+(ontology cloud.itonami.appitonamiao.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-ao")
-  (:iri-base "https://itonami.cloud/ns/ao-portable-organism#")
+  (:iri-base "https://itonami.cloud/ns/app-itonami-ao#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :ao-portable-organism/OrganismIdentity
+  (class :app-itonami-ao/OrganismIdentity
     (:extends [:kotoba/Resource])
-    (:implements [:ao-portable-organism/DomainGovernedArtifact])
-    (:primary-key :ao-portable-organism/entityId)
-    (:required [:ao-portable-organism/entityId :ao-portable-organism/durableId :ao-portable-organism/dormant :ao-portable-organism/familyId :ao-portable-organism/lastDormancyTransition])
-    (:invariant "durableId must be non-nil and unique; dormancy transitions must not alter the durableId.")
-    (:meaning "Guards that an AO's durableId remains stable across all incarnations and dormancy transitions."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-itonami-ao/entityId)
+    (:required [:app-itonami-ao/entityId :app-itonami-ao/organismName :app-itonami-ao/familyMembership :app-itonami-ao/isDormant :app-itonami-ao/dormancyStartedAt :app-itonami-ao/creationTimestamp])
+    (:invariant "isDormant == true implies no property mutation is permitted on the OrganismIdentity record.")
+    (:meaning "Enforces that an organism identity cannot be modified while dormant."))
 
-  (class :ao-portable-organism/IncarnationLease
+  (class :app-itonami-ao/IncarnationLease
     (:extends [:kotoba/Resource])
-    (:implements [:ao-portable-organism/DomainGovernedArtifact])
-    (:primary-key :ao-portable-organism/entityId)
-    (:required [:ao-portable-organism/entityId :ao-portable-organism/leaseToken :ao-portable-organism/wellbecoming :ao-portable-organism/successionSequence :ao-portable-organism/issuedAt :ao-portable-organism/expiresAt])
-    (:invariant "At most one IncarnationLease with expiresAt > now-ms may exist for a given durableId.")
-    (:meaning "Ensures only one active incarnation lease exists per AO at any point in time."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-itonami-ao/entityId)
+    (:required [:app-itonami-ao/entityId :app-itonami-ao/leaseToken :app-itonami-ao/issuedAt :app-itonami-ao/expiresAt :app-itonami-ao/isActive :app-itonami-ao/wellbecomingScore])
+    (:invariant "isActive == false implies expiresAt < now and no RepositoryAuthority may be granted under this lease.")
+    (:meaning "Ensures no authority is exercised after lease expiration."))
 
-  (class :ao-portable-organism/EvolutionGate
+  (class :app-itonami-ao/EvolutionGate
     (:extends [:kotoba/Resource])
-    (:implements [:ao-portable-organism/DomainGovernedArtifact])
-    (:primary-key :ao-portable-organism/entityId)
-    (:required [:ao-portable-organism/entityId :ao-portable-organism/gateStatus :ao-portable-organism/writeAuthorityGranted :ao-portable-organism/definitionHash :ao-portable-organism/evaluatedAt])
-    (:invariant "RepositoryAuthority.grantedAt must be non-nil only when the holdingLease references an AO-type organism.")
-    (:meaning "Enforces that repository write authority is held exclusively by an AO and never by yakuwari or agent."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-itonami-ao/entityId)
+    (:required [:app-itonami-ao/entityId :app-itonami-ao/gateStatus :app-itonami-ao/lastEvaluatedAt :app-itonami-ao/statusLabel])
+    (:invariant "gateStatus == 'open' requires validationDigest to be non-empty and egressPermitted to match the current ADR posture.")
+    (:meaning "Guarantees that evolution proceeds only through validated gates."))
 
-  (class :ao-portable-organism/ResidencyRecord
+  (class :app-itonami-ao/RepositoryAuthority
     (:extends [:kotoba/Resource])
-    (:implements [:ao-portable-organism/DomainGovernedArtifact])
-    (:primary-key :ao-portable-organism/entityId)
-    (:required [:ao-portable-organism/entityId :ao-portable-organism/residencyNode :ao-portable-organism/resident :ao-portable-organism/latencyProfile :ao-portable-organism/costTier])
-    (:invariant "ResidencyRecord.resident must not be mutated without a corresponding update to latencyProfile and costTier.")
-    (:meaning "Guards that residency changes never affect authority, latency, or cost classification independently."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-itonami-ao/entityId)
+    (:required [:app-itonami-ao/entityId :app-itonami-ao/repositorySlug :app-itonami-ao/authorityLevel :app-itonami-ao/grantedAt :app-itonami-ao/revokedAt :app-itonami-ao/isRevoked])
+    (:invariant "isRevoked == true implies revokedAt is set and no new authority grant may reference this record.")
+    (:meaning "Prevents resurrection of revoked repository authority."))
 
-  (class :ao-portable-organism/SelfJudgmentRecord
+  (class :app-itonami-ao/ResidencyRecord
     (:extends [:kotoba/Resource])
-    (:implements [:ao-portable-organism/DomainGovernedArtifact])
-    (:primary-key :ao-portable-organism/entityId)
-    (:required [:ao-portable-organism/entityId :ao-portable-organism/judgmentType :ao-portable-organism/outcome :ao-portable-organism/confidenceScore :ao-portable-organism/judgedAt])
-    (:invariant "Once IncarnationLease.wellbecoming is true for a successionSequence, it must remain true for all subsequent sequences in that incarnation.")
-    (:meaning "Ensures wellbecoming status is monotonically non-decreasing within a single incarnation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-itonami-ao/entityId)
+    (:required [:app-itonami-ao/entityId :app-itonami-ao/residencyCloud :app-itonami-ao/residencySince :app-itonami-ao/latencyProfile :app-itonami-ao/costTier :app-itonami-ao/isActive])
+    (:invariant "Mutating ResidencyRecord properties must not alter any linked RepositoryAuthority or IncarnationLease state.")
+    (:meaning "Ensures residency changes never affect authority levels."))
 
-  (class :ao-portable-organism/RepositoryAuthority
+  (class :app-itonami-ao/SelfJudgmentRecord
     (:extends [:kotoba/Resource])
-    (:implements [:ao-portable-organism/DomainGovernedArtifact])
-    (:primary-key :ao-portable-organism/entityId)
-    (:required [:ao-portable-organism/entityId :ao-portable-organism/repositoryRef :ao-portable-organism/branchPattern :ao-portable-organism/mergeEnabled :ao-portable-organism/grantedAt])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :app-itonami-ao/entityId)
+    (:required [:app-itonami-ao/entityId :app-itonami-ao/judgmentVerdict :app-itonami-ao/confidenceScore :app-itonami-ao/judgedAt :app-itonami-ao/rationaleDigest :app-itonami-ao/requiresLease])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Encapsulates the git write authority held exclusively by an AO, including branch and merge permissions."))
+    (:meaning "Record of an organism's self-evaluation against its evolution criteria."))
 
-  (relation :ao-portable-organism/organismHasIdentity
-    (:from :ao-portable-organism/OrganismIdentity)
-    (:to :ao-portable-organism/IncarnationLease)
-    (:foreign-key :ao-portable-organism/entityId))
+  (relation :app-itonami-ao/organismHoldsLease
+    (:from :app-itonami-ao/OrganismIdentity)
+    (:to :app-itonami-ao/IncarnationLease)
+    (:foreign-key :app-itonami-ao/entityId))
 
-  (relation :ao-portable-organism/leaseGatesEvolution
-    (:from :ao-portable-organism/IncarnationLease)
-    (:to :ao-portable-organism/EvolutionGate)
-    (:foreign-key :ao-portable-organism/entityId))
+  (relation :app-itonami-ao/leaseGatesEvolution
+    (:from :app-itonami-ao/IncarnationLease)
+    (:to :app-itonami-ao/EvolutionGate)
+    (:foreign-key :app-itonami-ao/entityId))
 
-  (relation :ao-portable-organism/identityResidesOn
-    (:from :ao-portable-organism/OrganismIdentity)
-    (:to :ao-portable-organism/ResidencyRecord)
-    (:foreign-key :ao-portable-organism/entityId))
+  (relation :app-itonami-ao/organismHoldsAuthority
+    (:from :app-itonami-ao/OrganismIdentity)
+    (:to :app-itonami-ao/RepositoryAuthority)
+    (:foreign-key :app-itonami-ao/entityId))
 
-  (relation :ao-portable-organism/identitySubjectToJudgment
-    (:from :ao-portable-organism/OrganismIdentity)
-    (:to :ao-portable-organism/SelfJudgmentRecord)
-    (:foreign-key :ao-portable-organism/entityId))
+  (relation :app-itonami-ao/organismResidesOn
+    (:from :app-itonami-ao/OrganismIdentity)
+    (:to :app-itonami-ao/ResidencyRecord)
+    (:foreign-key :app-itonami-ao/entityId))
 
-  (relation :ao-portable-organism/leaseHoldsAuthority
-    (:from :ao-portable-organism/IncarnationLease)
-    (:to :ao-portable-organism/RepositoryAuthority)
-    (:foreign-key :ao-portable-organism/entityId))
+  (relation :app-itonami-ao/gateTriggersJudgment
+    (:from :app-itonami-ao/EvolutionGate)
+    (:to :app-itonami-ao/SelfJudgmentRecord)
+    (:foreign-key :app-itonami-ao/entityId))
 
-  (action :ao-portable-organism/grant-incarnation-lease
-    (:target :ao-portable-organism/IncarnationLease)
+  (cross-relation :app-itonami-ao/appItonamiAoToRepositoryAnchor
+    (:from :app-itonami-ao/OrganismIdentity)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :app-itonami-ao/repositoryAnchorId))
+
+  (cross-relation :app-itonami-ao/appItonamiAoToCanonicalParent
+    (:from :app-itonami-ao/OrganismIdentity)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :app-itonami-ao/canonicalTargetId))
+
+  (action :app-itonami-ao/grant-incarnation-lease
+    (:target :app-itonami-ao/IncarnationLease)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Issues a new incarnation lease to an AO, establishing wellbecoming eligibility and succession position."))
+    (:meaning "Grants a time-bounded incarnation lease to an organism, enabling repository write authority."))
 
-  (action :ao-portable-organism/evaluate-evolution-gate
-    (:target :ao-portable-organism/EvolutionGate)
+  (action :app-itonami-ao/evaluate-evolution-gate
+    (:target :app-itonami-ao/EvolutionGate)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assesses whether a self-evolution proposal passes the gate and may receive git write authority."))
+    (:meaning "Evaluates whether an organism may proceed through a self-evolution cycle based on validation digest and execution mode."))
 
-  (action :ao-portable-organism/revoke-repository-authority
-    (:target :ao-portable-organism/RepositoryAuthority)
+  (action :app-itonami-ao/record-self-judgment
+    (:target :app-itonami-ao/SelfJudgmentRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Withdraws git write authority from an AO's repository access, typically upon lease expiry or dormancy."))
+    (:meaning "Records an organism's self-evaluation against evolution criteria, producing a verdict and confidence score."))
 
-  (action :ao-portable-organism/record-self-judgment
-    (:target :ao-portable-organism/SelfJudgmentRecord)
+  (action :app-itonami-ao/revoke-repository-authority
+    (:target :app-itonami-ao/RepositoryAuthority)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Logs a self-judgment event for an AO or yakuwari, capturing outcome and confidence without requiring a lease."))
+    (:meaning "Revokes commit/push/merge authority from an organism over its repository."))
 
-  (action :ao-portable-organism/update-residency-profile
-    (:target :ao-portable-organism/ResidencyRecord)
+  (action :app-itonami-ao/update-residency-profile
+    (:target :app-itonami-ao/ResidencyRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the residency node, latency profile, and cost tier for an organism on murakumo."))
+    (:meaning "Updates the residency cloud, latency profile, or cost tier for an organism's residency record."))
 
 )

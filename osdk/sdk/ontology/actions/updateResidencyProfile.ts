@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateResidencyProfile {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     costTier: {
       displayName: 'CostTier';
       multiplicity: false;
@@ -47,23 +53,41 @@ export namespace updateResidencyProfile {
       nullable: false;
       type: 'string';
     };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     latencyProfile: {
       displayName: 'LatencyProfile';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    residencyNode: {
-      displayName: 'ResidencyNode';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    residencyCloud: {
+      displayName: 'ResidencyCloud';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    resident: {
-      displayName: 'Resident';
+    residencySince: {
+      displayName: 'ResidencySince';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,11 @@ export namespace updateResidencyProfile {
   };
 
   /**
-   * Updates the residency node, latency profile, and cost tier for an organism on murakumo.
+   * Updates the residency cloud, latency profile, or cost tier for an organism's residency record.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly costTier?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -95,11 +121,17 @@ export namespace updateResidencyProfile {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly latencyProfile: ActionParam.PrimitiveType<'string'>;
 
-    readonly residencyNode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly resident: ActionParam.PrimitiveType<'boolean'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly residencyCloud: ActionParam.PrimitiveType<'string'>;
+
+    readonly residencySince: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace updateResidencyProfile {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the residency node, latency profile, and cost tier for an organism on murakumo.
+     * Updates the residency cloud, latency profile, or cost tier for an organism's residency record.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateResidencyProfile.Params,
@@ -124,28 +156,32 @@ export namespace updateResidencyProfile {
 }
 
 /**
- * Updates the residency node, latency profile, and cost tier for an organism on murakumo.
+ * Updates the residency cloud, latency profile, or cost tier for an organism's residency record.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [costTier]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
  * @param {ActionParam.PrimitiveType<"string">} latencyProfile
- * @param {ActionParam.PrimitiveType<"string">} residencyNode
- * @param {ActionParam.PrimitiveType<"boolean">} resident
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} residencyCloud
+ * @param {ActionParam.PrimitiveType<"timestamp">} residencySince
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateResidencyProfile extends ActionDefinition<updateResidencyProfile.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateResidencyProfile';
-    description: 'Updates the residency node, latency profile, and cost tier for an organism on murakumo.';
+    description: "Updates the residency cloud, latency profile, or cost tier for an organism's residency record.";
     displayName: 'Update Residency Profile';
     modifiedEntities: {
       ResidencyRecord: {

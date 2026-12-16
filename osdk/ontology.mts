@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,73 +34,118 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-ao under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objOrganismIdentity = defineObject({
   apiName: "OrganismIdentity",
-  displayName: "AO Identity",
-  pluralDisplayName: "AO Identitys",
+  displayName: "Organism Identity",
+  pluralDisplayName: "Organism Identitys",
   description: "Durable identity record for an artificial organism, encoding dormancy state and family membership.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    durableId: str(),
-    dormant: bool(),
-    familyId: str(),
-    lastDormancyTransition: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    organismName: str(),
+    familyMembership: str(),
+    isDormant: bool(),
+    dormancyStartedAt: ts(),
+    creationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,21 +155,24 @@ export const objIncarnationLease = defineObject({
   apiName: "IncarnationLease",
   displayName: "Incarnation Lease",
   pluralDisplayName: "Incarnation Leases",
-  description: "The lease governing a single incarnation of an AO, including wellbecoming status and succession tracking.",
+  description: "Time-bounded lease granting an organism the right to incarnate and hold repository write authority.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     leaseToken: str(),
-    wellbecoming: bool(),
-    successionSequence: int(),
     issuedAt: ts(),
     expiresAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    wellbecomingScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,66 +182,22 @@ export const objEvolutionGate = defineObject({
   apiName: "EvolutionGate",
   displayName: "Evolution Gate",
   pluralDisplayName: "Evolution Gates",
-  description: "Record of a self-evolution event where the AO modifies its own definition and exercises git write authority.",
+  description: "Gate controlling whether an organism may proceed through a self-evolution cycle.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     gateStatus: str(),
-    writeAuthorityGranted: bool(),
-    definitionHash: str(),
-    evaluatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objResidencyRecord = defineObject({
-  apiName: "ResidencyRecord",
-  displayName: "Residency Record",
-  pluralDisplayName: "Residency Records",
-  description: "Tracks where an organism is resident on murakumo (kotoba computing cloud), affecting latency and cost but never authority.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    residencyNode: str(),
-    resident: bool(),
-    latencyProfile: str(),
-    costTier: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSelfJudgmentRecord = defineObject({
-  apiName: "SelfJudgmentRecord",
-  displayName: "Self-Judgment Record",
-  pluralDisplayName: "Self-Judgment Records",
-  description: "Captures a self-judgment event performed by an AO or yakuwari, recording the evaluation outcome without requiring a lease.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    judgmentType: str(),
-    outcome: str(),
-    confidenceScore: dbl(),
-    judgedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastEvaluatedAt: ts(),
+    statusLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,42 +207,100 @@ export const objRepositoryAuthority = defineObject({
   apiName: "RepositoryAuthority",
   displayName: "Repository Authority",
   pluralDisplayName: "Repository Authoritys",
-  description: "Encapsulates the git write authority held exclusively by an AO, including branch and merge permissions.",
+  description: "Record of commit/push/merge authority held by an organism over its own repositories.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    repositoryRef: str(),
-    branchPattern: str(),
-    mergeEnabled: bool(),
+    repositorySlug: str(),
+    authorityLevel: str(),
     grantedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    revokedAt: ts(),
+    isRevoked: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkOrganismHasIdentity = defineLink({
-  apiName: "organismHasIdentity",
+export const objResidencyRecord = defineObject({
+  apiName: "ResidencyRecord",
+  displayName: "Residency Record",
+  pluralDisplayName: "Residency Records",
+  description: "Record of an organism's residency on a computing cloud, affecting latency and cost but not authority.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    residencyCloud: str(),
+    residencySince: ts(),
+    latencyProfile: str(),
+    costTier: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objSelfJudgmentRecord = defineObject({
+  apiName: "SelfJudgmentRecord",
+  displayName: "Self-Judgment Record",
+  pluralDisplayName: "Self-Judgment Records",
+  description: "Record of an organism's self-evaluation against its evolution criteria.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    judgmentVerdict: str(),
+    confidenceScore: dbl(),
+    judgedAt: ts(),
+    rationaleDigest: str(),
+    requiresLease: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkOrganismHoldsLease = defineLink({
+  apiName: "organismHoldsLease",
   one: {
     object: objOrganismIdentity,
     metadata: {
-      apiName: "incarnationLeases",
-      displayName: "incarnationLeases",
-      pluralDisplayName: "incarnationLeases",
+      apiName: "leases",
+      displayName: "leases",
+      pluralDisplayName: "leases",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objIncarnationLease,
     metadata: {
-      apiName: "identityRecord",
-      displayName: "identityRecord",
-      pluralDisplayName: "identityRecord",
+      apiName: "holderOrganism",
+      displayName: "holderOrganism",
+      pluralDisplayName: "holderOrganism",
       visibility: "NORMAL",
     },
   },
@@ -247,9 +312,9 @@ export const linkLeaseGatesEvolution = defineLink({
   one: {
     object: objIncarnationLease,
     metadata: {
-      apiName: "evolutionGates",
-      displayName: "evolutionGates",
-      pluralDisplayName: "evolutionGates",
+      apiName: "gates",
+      displayName: "gates",
+      pluralDisplayName: "gates",
       visibility: "NORMAL",
     },
   },
@@ -265,8 +330,31 @@ export const linkLeaseGatesEvolution = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIdentityResidesOn = defineLink({
-  apiName: "identityResidesOn",
+export const linkOrganismHoldsAuthority = defineLink({
+  apiName: "organismHoldsAuthority",
+  one: {
+    object: objOrganismIdentity,
+    metadata: {
+      apiName: "authorities",
+      displayName: "authorities",
+      pluralDisplayName: "authorities",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRepositoryAuthority,
+    metadata: {
+      apiName: "authorityHolder",
+      displayName: "authorityHolder",
+      pluralDisplayName: "authorityHolder",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkOrganismResidesOn = defineLink({
+  apiName: "organismResidesOn",
   one: {
     object: objOrganismIdentity,
     metadata: {
@@ -279,72 +367,95 @@ export const linkIdentityResidesOn = defineLink({
   toMany: {
     object: objResidencyRecord,
     metadata: {
-      apiName: "identityRecord",
-      displayName: "identityRecord",
-      pluralDisplayName: "identityRecord",
+      apiName: "residentOrganism",
+      displayName: "residentOrganism",
+      pluralDisplayName: "residentOrganism",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkIdentitySubjectToJudgment = defineLink({
-  apiName: "identitySubjectToJudgment",
+export const linkGateTriggersJudgment = defineLink({
+  apiName: "gateTriggersJudgment",
   one: {
-    object: objOrganismIdentity,
+    object: objEvolutionGate,
     metadata: {
-      apiName: "judgmentRecords",
-      displayName: "judgmentRecords",
-      pluralDisplayName: "judgmentRecords",
+      apiName: "judgments",
+      displayName: "judgments",
+      pluralDisplayName: "judgments",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSelfJudgmentRecord,
     metadata: {
-      apiName: "judgedIdentity",
-      displayName: "judgedIdentity",
-      pluralDisplayName: "judgedIdentity",
+      apiName: "triggeringGate",
+      displayName: "triggeringGate",
+      pluralDisplayName: "triggeringGate",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkLeaseHoldsAuthority = defineLink({
-  apiName: "leaseHoldsAuthority",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "appItonamiAoToRepositoryAnchor",
   one: {
-    object: objIncarnationLease,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "authorityRecords",
-      displayName: "authorityRecords",
-      pluralDisplayName: "authorityRecords",
+      apiName: "appItonamiAoGovernedRecords",
+      displayName: "appItonamiAoGovernedRecords",
+      pluralDisplayName: "appItonamiAoGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRepositoryAuthority,
+    object: objOrganismIdentity,
     metadata: {
-      apiName: "holdingLease",
-      displayName: "holdingLease",
-      pluralDisplayName: "holdingLease",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "appItonamiAoToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "appItonamiAoDomainItems",
+      displayName: "appItonamiAoDomainItems",
+      pluralDisplayName: "appItonamiAoDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOrganismIdentity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionGrantIncarnationLease = defineCreateObjectAction({
   objectType: objIncarnationLease,
   apiName: "grant-incarnation-lease",
   displayName: "Grant Incarnation Lease",
-  description: "Issues a new incarnation lease to an AO, establishing wellbecoming eligibility and succession position.",
+  description: "Grants a time-bounded incarnation lease to an organism, enabling repository write authority.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     leaseToken: reqStr(),
-    wellbecoming: reqBool(),
-    successionSequence: reqInt(),
+    issuedAt: reqTs(),
+    expiresAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -357,32 +468,13 @@ export const actionEvaluateEvolutionGate = defineCreateObjectAction({
   objectType: objEvolutionGate,
   apiName: "evaluate-evolution-gate",
   displayName: "Evaluate Evolution Gate",
-  description: "Assesses whether a self-evolution proposal passes the gate and may receive git write authority.",
+  description: "Evaluates whether an organism may proceed through a self-evolution cycle based on validation digest and execution mode.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     gateStatus: reqStr(),
-    writeAuthorityGranted: reqBool(),
-    definitionHash: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRevokeRepositoryAuthority = defineCreateObjectAction({
-  objectType: objRepositoryAuthority,
-  apiName: "revoke-repository-authority",
-  displayName: "Revoke Repository Authority",
-  description: "Withdraws git write authority from an AO's repository access, typically upon lease expiry or dormancy.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    repositoryRef: reqStr(),
-    branchPattern: reqStr(),
-    mergeEnabled: reqBool(),
+    lastEvaluatedAt: reqTs(),
+    statusLabel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -395,13 +487,32 @@ export const actionRecordSelfJudgment = defineCreateObjectAction({
   objectType: objSelfJudgmentRecord,
   apiName: "record-self-judgment",
   displayName: "Record Self-Judgment",
-  description: "Logs a self-judgment event for an AO or yakuwari, capturing outcome and confidence without requiring a lease.",
+  description: "Records an organism's self-evaluation against evolution criteria, producing a verdict and confidence score.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    judgmentType: reqStr(),
-    outcome: reqStr(),
+    judgmentVerdict: reqStr(),
     confidenceScore: reqDbl(),
+    judgedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRevokeRepositoryAuthority = defineCreateObjectAction({
+  objectType: objRepositoryAuthority,
+  apiName: "revoke-repository-authority",
+  displayName: "Revoke Repository Authority",
+  description: "Revokes commit/push/merge authority from an organism over its repository.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    repositorySlug: reqStr(),
+    authorityLevel: reqStr(),
+    grantedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -414,12 +525,12 @@ export const actionUpdateResidencyProfile = defineCreateObjectAction({
   objectType: objResidencyRecord,
   apiName: "update-residency-profile",
   displayName: "Update Residency Profile",
-  description: "Updates the residency node, latency profile, and cost tier for an organism on murakumo.",
+  description: "Updates the residency cloud, latency profile, or cost tier for an organism's residency record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    residencyNode: reqStr(),
-    resident: reqBool(),
+    residencyCloud: reqStr(),
+    residencySince: reqTs(),
     latencyProfile: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),

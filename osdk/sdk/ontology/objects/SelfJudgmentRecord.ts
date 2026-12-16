@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OrganismIdentity } from './OrganismIdentity.js';
+import type { EvolutionGate } from './EvolutionGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,6 +17,7 @@ import type {
 
 export namespace SelfJudgmentRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
@@ -24,16 +25,25 @@ export namespace SelfJudgmentRecord {
     | 'executionMode'
     | 'governanceStatus'
     | 'judgedAt'
-    | 'judgmentType'
-    | 'outcome'
+    | 'judgmentVerdict'
+    | 'ontologyVerificationState'
+    | 'rationaleDigest'
+    | 'repositoryAnchorId'
+    | 'requiresLease'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly judgedIdentity: $SingleLinkAccessor<OrganismIdentity>;
+    readonly triggeringGate: $SingleLinkAccessor<EvolutionGate>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +89,33 @@ export namespace SelfJudgmentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'JudgmentType'
+     *   display name: 'JudgmentVerdict'
      */
-    readonly judgmentType: $PropType['string'] | undefined;
+    readonly judgmentVerdict: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly outcome: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RationaleDigest'
+     */
+    readonly rationaleDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequiresLease'
+     */
+    readonly requiresLease: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface SelfJudgmentRecord extends $ObjectTypeDefinition {
     strictProps: SelfJudgmentRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SelfJudgmentRecord';
-    description: 'Captures a self-judgment event performed by an AO or yakuwari, recording the evaluation outcome without requiring a lease.';
+    description: "Record of an organism's self-evaluation against its evolution criteria.";
     displayName: 'Self-Judgment Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface SelfJudgmentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      judgedIdentity: $ObjectMetadata.Link<OrganismIdentity, false>;
+      triggeringGate: $ObjectMetadata.Link<EvolutionGate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +230,33 @@ export interface SelfJudgmentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JudgmentType'
+       *   display name: 'JudgmentVerdict'
        */
-      judgmentType: $PropertyDef<'string', 'nullable', 'single'>;
+      judgmentVerdict: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'OntologyVerificationState'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RationaleDigest'
+       */
+      rationaleDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequiresLease'
+       */
+      requiresLease: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -2,7 +2,7 @@
   "actionTypes": {
     "evaluate-evolution-gate": {
       "apiName": "evaluate-evolution-gate",
-      "description": "Assesses whether a self-evolution proposal passes the gate and may receive git write authority.",
+      "description": "Evaluates whether an organism may proceed through a self-evolution cycle based on validation digest and execution mode.",
       "displayName": "Evaluate Evolution Gate",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "definitionHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DefinitionHash",
           "required": true,
           "typeClasses": []
         },
@@ -45,15 +45,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "evaluatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EvaluatedAt",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -127,6 +118,42 @@
             }
           }
         },
+        "lastEvaluatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastEvaluatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "statusLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StatusLabel",
+          "required": true,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -144,15 +171,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "writeAuthorityGranted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "WriteAuthorityGranted",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.evaluate-evolution-gate",
@@ -160,7 +178,7 @@
     },
     "grant-incarnation-lease": {
       "apiName": "grant-incarnation-lease",
-      "description": "Issues a new incarnation lease to an AO, establishing wellbecoming eligibility and succession position.",
+      "description": "Grants a time-bounded incarnation lease to an organism, enabling repository write authority.",
       "displayName": "Grant Incarnation Lease",
       "operations": [
         {
@@ -169,6 +187,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -229,7 +256,7 @@
           },
           "description": "",
           "displayName": "ExpiresAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -267,13 +294,22 @@
             }
           }
         },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
         "issuedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "IssuedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "leaseToken": {
@@ -285,13 +321,22 @@
           "required": true,
           "typeClasses": []
         },
-        "successionSequence": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SuccessionSequence",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -312,13 +357,13 @@
           "required": true,
           "typeClasses": []
         },
-        "wellbecoming": {
+        "wellbecomingScore": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "Wellbecoming",
-          "required": true,
+          "displayName": "WellbecomingScore",
+          "required": false,
           "typeClasses": []
         }
       },
@@ -327,7 +372,7 @@
     },
     "record-self-judgment": {
       "apiName": "record-self-judgment",
-      "description": "Logs a self-judgment event for an AO or yakuwari, capturing outcome and confidence without requiring a lease.",
+      "description": "Records an organism's self-evaluation against evolution criteria, producing a verdict and confidence score.",
       "displayName": "Record Self-Judgment",
       "operations": [
         {
@@ -336,6 +381,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "confidenceScore": {
           "dataType": {
             "type": "double"
@@ -440,25 +494,52 @@
           },
           "description": "",
           "displayName": "JudgedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "judgmentVerdict": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "JudgmentVerdict",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "judgmentType": {
+        "rationaleDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JudgmentType",
-          "required": true,
+          "displayName": "RationaleDigest",
+          "required": false,
           "typeClasses": []
         },
-        "outcome": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Outcome",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requiresLease": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RequiresLease",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -485,7 +566,7 @@
     },
     "revoke-repository-authority": {
       "apiName": "revoke-repository-authority",
-      "description": "Withdraws git write authority from an AO's repository access, typically upon lease expiry or dormancy.",
+      "description": "Revokes commit/push/merge authority from an organism over its repository.",
       "displayName": "Revoke Repository Authority",
       "operations": [
         {
@@ -494,13 +575,22 @@
         }
       ],
       "parameters": {
-        "branchPattern": {
+        "authorityLevel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BranchPattern",
+          "displayName": "AuthorityLevel",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -598,25 +688,52 @@
           },
           "description": "",
           "displayName": "GrantedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "mergeEnabled": {
+        "isRevoked": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "MergeEnabled",
-          "required": true,
+          "displayName": "IsRevoked",
+          "required": false,
           "typeClasses": []
         },
-        "repositoryRef": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RepositoryRef",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositorySlug": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositorySlug",
           "required": true,
+          "typeClasses": []
+        },
+        "revokedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RevokedAt",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -643,7 +760,7 @@
     },
     "update-residency-profile": {
       "apiName": "update-residency-profile",
-      "description": "Updates the residency node, latency profile, and cost tier for an organism on murakumo.",
+      "description": "Updates the residency cloud, latency profile, or cost tier for an organism's residency record.",
       "displayName": "Update Residency Profile",
       "operations": [
         {
@@ -652,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "costTier": {
           "dataType": {
             "type": "string"
@@ -750,6 +876,15 @@
             }
           }
         },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": false,
+          "typeClasses": []
+        },
         "latencyProfile": {
           "dataType": {
             "type": "string"
@@ -759,21 +894,39 @@
           "required": true,
           "typeClasses": []
         },
-        "residencyNode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ResidencyNode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "residencyCloud": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResidencyCloud",
           "required": true,
           "typeClasses": []
         },
-        "resident": {
+        "residencySince": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Resident",
+          "displayName": "ResidencySince",
           "required": true,
           "typeClasses": []
         },
@@ -802,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-ao under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EvolutionGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -928,13 +1073,21 @@
           "linkTypeRid": "ri.IncarnationLease.lease-gates-evolution.EvolutionGate",
           "objectTypeApiName": "IncarnationLease",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "judgments",
+          "cardinality": "MANY",
+          "displayName": "judgments",
+          "linkTypeRid": "ri.EvolutionGate.gate-triggers-judgment.SelfJudgmentRecord",
+          "objectTypeApiName": "SelfJudgmentRecord",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "EvolutionGate",
         "datasources": [],
-        "description": "Record of a self-evolution event where the AO modifies its own definition and exercises git write authority.",
+        "description": "Gate controlling whether an organism may proceed through a self-evolution cycle.",
         "displayName": "Evolution Gate",
         "icon": {
           "color": "#2D72D2",
@@ -944,24 +1097,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.EvolutionGate.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EvolutionGate.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "definitionHash": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DefinitionHash",
-            "rid": "ri.EvolutionGate.definitionHash",
+            "displayName": "CreatedAt",
+            "rid": "ri.EvolutionGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -986,18 +1139,6 @@
             },
             "displayName": "EntityId",
             "rid": "ri.EvolutionGate.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evaluatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EvaluatedAt",
-            "rid": "ri.EvolutionGate.evaluatedAt",
             "status": {
               "type": "active"
             },
@@ -1040,6 +1181,54 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastEvaluatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastEvaluatedAt",
+            "rid": "ri.EvolutionGate.lastEvaluatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EvolutionGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EvolutionGate.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "statusLabel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StatusLabel",
+            "rid": "ri.EvolutionGate.statusLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1063,18 +1252,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "writeAuthorityGranted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "WriteAuthorityGranted",
-            "rid": "ri.EvolutionGate.writeAuthorityGranted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.EvolutionGate",
@@ -1086,7 +1263,7 @@
     "IncarnationLease": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1095,28 +1272,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "identityRecord",
+          "apiName": "holderOrganism",
           "cardinality": "ONE",
-          "displayName": "identityRecord",
+          "displayName": "holderOrganism",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OrganismIdentity.organism-has-identity.IncarnationLease",
+          "linkTypeRid": "ri.OrganismIdentity.organism-holds-lease.IncarnationLease",
           "objectTypeApiName": "OrganismIdentity",
           "status": "ACTIVE"
         },
         {
-          "apiName": "evolutionGates",
+          "apiName": "gates",
           "cardinality": "MANY",
-          "displayName": "evolutionGates",
+          "displayName": "gates",
           "linkTypeRid": "ri.IncarnationLease.lease-gates-evolution.EvolutionGate",
           "objectTypeApiName": "EvolutionGate",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "authorityRecords",
-          "cardinality": "MANY",
-          "displayName": "authorityRecords",
-          "linkTypeRid": "ri.IncarnationLease.lease-holds-authority.RepositoryAuthority",
-          "objectTypeApiName": "RepositoryAuthority",
           "status": "ACTIVE"
         }
       ],
@@ -1124,7 +1293,7 @@
         "aliases": [],
         "apiName": "IncarnationLease",
         "datasources": [],
-        "description": "The lease governing a single incarnation of an AO, including wellbecoming status and succession tracking.",
+        "description": "Time-bounded lease granting an organism the right to incarnate and hold repository write authority.",
         "displayName": "Incarnation Lease",
         "icon": {
           "color": "#2D72D2",
@@ -1134,6 +1303,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.IncarnationLease.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1206,6 +1387,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.IncarnationLease.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "issuedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1230,12 +1423,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "successionSequence": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SuccessionSequence",
-            "rid": "ri.IncarnationLease.successionSequence",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.IncarnationLease.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.IncarnationLease.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1266,12 +1471,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "wellbecoming": {
+          "wellbecomingScore": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "Wellbecoming",
-            "rid": "ri.IncarnationLease.wellbecoming",
+            "displayName": "WellbecomingScore",
+            "rid": "ri.IncarnationLease.wellbecomingScore",
             "status": {
               "type": "active"
             },
@@ -1288,7 +1493,7 @@
     "OrganismIdentity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1297,27 +1502,45 @@
       },
       "linkTypes": [
         {
-          "apiName": "incarnationLeases",
+          "apiName": "leases",
           "cardinality": "MANY",
-          "displayName": "incarnationLeases",
-          "linkTypeRid": "ri.OrganismIdentity.organism-has-identity.IncarnationLease",
+          "displayName": "leases",
+          "linkTypeRid": "ri.OrganismIdentity.organism-holds-lease.IncarnationLease",
           "objectTypeApiName": "IncarnationLease",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "authorities",
+          "cardinality": "MANY",
+          "displayName": "authorities",
+          "linkTypeRid": "ri.OrganismIdentity.organism-holds-authority.RepositoryAuthority",
+          "objectTypeApiName": "RepositoryAuthority",
           "status": "ACTIVE"
         },
         {
           "apiName": "residencyRecords",
           "cardinality": "MANY",
           "displayName": "residencyRecords",
-          "linkTypeRid": "ri.OrganismIdentity.identity-resides-on.ResidencyRecord",
+          "linkTypeRid": "ri.OrganismIdentity.organism-resides-on.ResidencyRecord",
           "objectTypeApiName": "ResidencyRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "judgmentRecords",
-          "cardinality": "MANY",
-          "displayName": "judgmentRecords",
-          "linkTypeRid": "ri.OrganismIdentity.identity-subject-to-judgment.SelfJudgmentRecord",
-          "objectTypeApiName": "SelfJudgmentRecord",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-itonami-ao-to-repository-anchor.OrganismIdentity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-itonami-ao-to-canonical-parent.OrganismIdentity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1326,7 +1549,7 @@
         "apiName": "OrganismIdentity",
         "datasources": [],
         "description": "Durable identity record for an artificial organism, encoding dormancy state and family membership.",
-        "displayName": "AO Identity",
+        "displayName": "Organism Identity",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1335,6 +1558,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OrganismIdentity.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1347,24 +1582,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dormant": {
+          "creationTimestamp": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "Dormant",
-            "rid": "ri.OrganismIdentity.dormant",
+            "displayName": "CreationTimestamp",
+            "rid": "ri.OrganismIdentity.creationTimestamp",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "durableId": {
+          "dormancyStartedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "DurableId",
-            "rid": "ri.OrganismIdentity.durableId",
+            "displayName": "DormancyStartedAt",
+            "rid": "ri.OrganismIdentity.dormancyStartedAt",
             "status": {
               "type": "active"
             },
@@ -1407,12 +1642,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "familyId": {
+          "familyMembership": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FamilyId",
-            "rid": "ri.OrganismIdentity.familyId",
+            "displayName": "FamilyMembership",
+            "rid": "ri.OrganismIdentity.familyMembership",
             "status": {
               "type": "active"
             },
@@ -1431,12 +1666,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastDormancyTransition": {
+          "isDormant": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastDormancyTransition",
-            "rid": "ri.OrganismIdentity.lastDormancyTransition",
+            "displayName": "IsDormant",
+            "rid": "ri.OrganismIdentity.isDormant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OrganismIdentity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "organismName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrganismName",
+            "rid": "ri.OrganismIdentity.organismName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OrganismIdentity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1477,7 +1748,7 @@
     "RepositoryAuthority": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1486,12 +1757,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "holdingLease",
+          "apiName": "authorityHolder",
           "cardinality": "ONE",
-          "displayName": "holdingLease",
+          "displayName": "authorityHolder",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.IncarnationLease.lease-holds-authority.RepositoryAuthority",
-          "objectTypeApiName": "IncarnationLease",
+          "linkTypeRid": "ri.OrganismIdentity.organism-holds-authority.RepositoryAuthority",
+          "objectTypeApiName": "OrganismIdentity",
           "status": "ACTIVE"
         }
       ],
@@ -1499,7 +1770,7 @@
         "aliases": [],
         "apiName": "RepositoryAuthority",
         "datasources": [],
-        "description": "Encapsulates the git write authority held exclusively by an AO, including branch and merge permissions.",
+        "description": "Record of commit/push/merge authority held by an organism over its own repositories.",
         "displayName": "Repository Authority",
         "icon": {
           "color": "#2D72D2",
@@ -1509,12 +1780,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "branchPattern": {
+          "authorityLevel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BranchPattern",
-            "rid": "ri.RepositoryAuthority.branchPattern",
+            "displayName": "AuthorityLevel",
+            "rid": "ri.RepositoryAuthority.authorityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RepositoryAuthority.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1593,24 +1876,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "mergeEnabled": {
+          "isRevoked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "MergeEnabled",
-            "rid": "ri.RepositoryAuthority.mergeEnabled",
+            "displayName": "IsRevoked",
+            "rid": "ri.RepositoryAuthority.isRevoked",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "repositoryRef": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RepositoryRef",
-            "rid": "ri.RepositoryAuthority.repositoryRef",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RepositoryAuthority.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RepositoryAuthority.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositorySlug": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositorySlug",
+            "rid": "ri.RepositoryAuthority.repositorySlug",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "revokedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RevokedAt",
+            "rid": "ri.RepositoryAuthority.revokedAt",
             "status": {
               "type": "active"
             },
@@ -1651,7 +1970,7 @@
     "ResidencyRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1660,11 +1979,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "identityRecord",
+          "apiName": "residentOrganism",
           "cardinality": "ONE",
-          "displayName": "identityRecord",
+          "displayName": "residentOrganism",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OrganismIdentity.identity-resides-on.ResidencyRecord",
+          "linkTypeRid": "ri.OrganismIdentity.organism-resides-on.ResidencyRecord",
           "objectTypeApiName": "OrganismIdentity",
           "status": "ACTIVE"
         }
@@ -1673,7 +1992,7 @@
         "aliases": [],
         "apiName": "ResidencyRecord",
         "datasources": [],
-        "description": "Tracks where an organism is resident on murakumo (kotoba computing cloud), affecting latency and cost but never authority.",
+        "description": "Record of an organism's residency on a computing cloud, affecting latency and cost but not authority.",
         "displayName": "Residency Record",
         "icon": {
           "color": "#2D72D2",
@@ -1683,6 +2002,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResidencyRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "costTier": {
             "dataType": {
               "type": "string"
@@ -1755,6 +2086,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.ResidencyRecord.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "latencyProfile": {
             "dataType": {
               "type": "string"
@@ -1767,24 +2110,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "residencyNode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ResidencyNode",
-            "rid": "ri.ResidencyRecord.residencyNode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResidencyRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "resident": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Resident",
-            "rid": "ri.ResidencyRecord.resident",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResidencyRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "residencyCloud": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResidencyCloud",
+            "rid": "ri.ResidencyRecord.residencyCloud",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "residencySince": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ResidencySince",
+            "rid": "ri.ResidencyRecord.residencySince",
             "status": {
               "type": "active"
             },
@@ -1825,7 +2192,7 @@
     "SelfJudgmentRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1834,12 +2201,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "judgedIdentity",
+          "apiName": "triggeringGate",
           "cardinality": "ONE",
-          "displayName": "judgedIdentity",
+          "displayName": "triggeringGate",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OrganismIdentity.identity-subject-to-judgment.SelfJudgmentRecord",
-          "objectTypeApiName": "OrganismIdentity",
+          "linkTypeRid": "ri.EvolutionGate.gate-triggers-judgment.SelfJudgmentRecord",
+          "objectTypeApiName": "EvolutionGate",
           "status": "ACTIVE"
         }
       ],
@@ -1847,7 +2214,7 @@
         "aliases": [],
         "apiName": "SelfJudgmentRecord",
         "datasources": [],
-        "description": "Captures a self-judgment event performed by an AO or yakuwari, recording the evaluation outcome without requiring a lease.",
+        "description": "Record of an organism's self-evaluation against its evolution criteria.",
         "displayName": "Self-Judgment Record",
         "icon": {
           "color": "#2D72D2",
@@ -1857,6 +2224,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SelfJudgmentRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "confidenceScore": {
             "dataType": {
               "type": "double"
@@ -1941,24 +2320,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "judgmentType": {
+          "judgmentVerdict": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JudgmentType",
-            "rid": "ri.SelfJudgmentRecord.judgmentType",
+            "displayName": "JudgmentVerdict",
+            "rid": "ri.SelfJudgmentRecord.judgmentVerdict",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outcome": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Outcome",
-            "rid": "ri.SelfJudgmentRecord.outcome",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SelfJudgmentRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rationaleDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RationaleDigest",
+            "rid": "ri.SelfJudgmentRecord.rationaleDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SelfJudgmentRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiresLease": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RequiresLease",
+            "rid": "ri.SelfJudgmentRecord.requiresLease",
             "status": {
               "type": "active"
             },
@@ -1995,54 +2410,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appItonamiAoGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "appItonamiAoGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.app-itonami-ao-to-repository-anchor.OrganismIdentity",
+          "objectTypeApiName": "OrganismIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "appItonamiAoDomainItems",
+          "cardinality": "MANY",
+          "displayName": "appItonamiAoDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.app-itonami-ao-to-canonical-parent.OrganismIdentity",
+          "objectTypeApiName": "OrganismIdentity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAo",
-    "description": "Models the portable artificial-organism lifecycle — identity, lineage, evolution, and residency — as extracted from kotoba-lang/tamaki into a standalone model library.",
+    "description": "Models the portable artificial-organism lifecycle — identity, incarnation leases, evolution gates, self-judgment, and repository authority — for the itonami AO platform.",
     "displayName": "Artificial Organism Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-ao-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

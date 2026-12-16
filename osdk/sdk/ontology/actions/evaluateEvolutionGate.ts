@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace evaluateEvolutionGate {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    definitionHash: {
-      displayName: 'DefinitionHash';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -34,12 +34,6 @@ export namespace evaluateEvolutionGate {
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    evaluatedAt: {
-      displayName: 'EvaluatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,6 +53,30 @@ export namespace evaluateEvolutionGate {
       nullable: false;
       type: 'string';
     };
+    lastEvaluatedAt: {
+      displayName: 'LastEvaluatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    statusLabel: {
+      displayName: 'StatusLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -71,27 +89,19 @@ export namespace evaluateEvolutionGate {
       nullable: false;
       type: 'string';
     };
-    writeAuthorityGranted: {
-      displayName: 'WriteAuthorityGranted';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Assesses whether a self-evolution proposal passes the gate and may receive git write authority.
+   * Evaluates whether an organism may proceed through a self-evolution cycle based on validation digest and execution mode.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly definitionHash: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
-
-    readonly evaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -99,17 +109,23 @@ export namespace evaluateEvolutionGate {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly lastEvaluatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly statusLabel: ActionParam.PrimitiveType<'string'>;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly writeAuthorityGranted: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assesses whether a self-evolution proposal passes the gate and may receive git write authority.
+     * Evaluates whether an organism may proceed through a self-evolution cycle based on validation digest and execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: evaluateEvolutionGate.Params,
@@ -124,28 +140,30 @@ export namespace evaluateEvolutionGate {
 }
 
 /**
- * Assesses whether a self-evolution proposal passes the gate and may receive git write authority.
+ * Evaluates whether an organism may proceed through a self-evolution cycle based on validation digest and execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} definitionHash
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
- * @param {ActionParam.PrimitiveType<"timestamp">} [evaluatedAt]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} gateStatus
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastEvaluatedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} statusLabel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"boolean">} writeAuthorityGranted
  */
 export interface evaluateEvolutionGate extends ActionDefinition<evaluateEvolutionGate.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'evaluateEvolutionGate';
-    description: 'Assesses whether a self-evolution proposal passes the gate and may receive git write authority.';
+    description: 'Evaluates whether an organism may proceed through a self-evolution cycle based on validation digest and execution mode.';
     displayName: 'Evaluate Evolution Gate';
     modifiedEntities: {
       EvolutionGate: {
