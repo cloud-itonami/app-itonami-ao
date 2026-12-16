@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordSelfJudgment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     confidenceScore: {
       displayName: 'ConfidenceScore';
       multiplicity: false;
@@ -50,20 +56,38 @@ export namespace recordSelfJudgment {
     judgedAt: {
       displayName: 'JudgedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    judgmentType: {
-      displayName: 'JudgmentType';
+    judgmentVerdict: {
+      displayName: 'JudgmentVerdict';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    outcome: {
-      displayName: 'Outcome';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    rationaleDigest: {
+      displayName: 'RationaleDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requiresLease: {
+      displayName: 'RequiresLease';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,11 @@ export namespace recordSelfJudgment {
   };
 
   /**
-   * Logs a self-judgment event for an AO or yakuwari, capturing outcome and confidence without requiring a lease.
+   * Records an organism's self-evaluation against evolution criteria, producing a verdict and confidence score.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -95,11 +121,17 @@ export namespace recordSelfJudgment {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly judgedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly judgedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly judgmentType: ActionParam.PrimitiveType<'string'>;
+    readonly judgmentVerdict: ActionParam.PrimitiveType<'string'>;
 
-    readonly outcome: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly rationaleDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requiresLease?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace recordSelfJudgment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Logs a self-judgment event for an AO or yakuwari, capturing outcome and confidence without requiring a lease.
+     * Records an organism's self-evaluation against evolution criteria, producing a verdict and confidence score.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordSelfJudgment.Params,
@@ -124,28 +156,32 @@ export namespace recordSelfJudgment {
 }
 
 /**
- * Logs a self-judgment event for an AO or yakuwari, capturing outcome and confidence without requiring a lease.
+ * Records an organism's self-evaluation against evolution criteria, producing a verdict and confidence score.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [judgedAt]
- * @param {ActionParam.PrimitiveType<"string">} judgmentType
- * @param {ActionParam.PrimitiveType<"string">} outcome
+ * @param {ActionParam.PrimitiveType<"timestamp">} judgedAt
+ * @param {ActionParam.PrimitiveType<"string">} judgmentVerdict
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [rationaleDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [requiresLease]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordSelfJudgment extends ActionDefinition<recordSelfJudgment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordSelfJudgment';
-    description: 'Logs a self-judgment event for an AO or yakuwari, capturing outcome and confidence without requiring a lease.';
+    description: "Records an organism's self-evaluation against evolution criteria, producing a verdict and confidence score.";
     displayName: 'Record Self-Judgment';
     modifiedEntities: {
       SelfJudgmentRecord: {

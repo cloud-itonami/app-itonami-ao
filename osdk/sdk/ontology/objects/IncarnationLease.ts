@@ -3,7 +3,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OrganismIdentity } from './OrganismIdentity.js';
 import type { EvolutionGate } from './EvolutionGate.js';
-import type { RepositoryAuthority } from './RepositoryAuthority.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +18,34 @@ import type {
 
 export namespace IncarnationLease {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'expiresAt'
     | 'governanceStatus'
+    | 'isActive'
     | 'issuedAt'
     | 'leaseToken'
-    | 'successionSequence'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'wellbecoming';
+    | 'wellbecomingScore';
 
   export interface Links {
-    readonly authorityRecords: RepositoryAuthority.ObjectSet;
-    readonly evolutionGates: EvolutionGate.ObjectSet;
-    readonly identityRecord: $SingleLinkAccessor<OrganismIdentity>;
+    readonly gates: EvolutionGate.ObjectSet;
+    readonly holderOrganism: $SingleLinkAccessor<OrganismIdentity>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,6 +85,12 @@ export namespace IncarnationLease {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IssuedAt'
      */
     readonly issuedAt: $PropType['timestamp'] | undefined;
@@ -90,9 +103,15 @@ export namespace IncarnationLease {
     /**
      *   property status: active
      *
-     *   display name: 'SuccessionSequence'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly successionSequence: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,9 +127,9 @@ export namespace IncarnationLease {
     /**
      *   property status: active
      *
-     *   display name: 'Wellbecoming'
+     *   display name: 'WellbecomingScore'
      */
-    readonly wellbecoming: $PropType['boolean'] | undefined;
+    readonly wellbecomingScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -141,7 +160,7 @@ export interface IncarnationLease extends $ObjectTypeDefinition {
     strictProps: IncarnationLease.StrictProps;
     requiredProps: 'entityId';
     apiName: 'IncarnationLease';
-    description: 'The lease governing a single incarnation of an AO, including wellbecoming status and succession tracking.';
+    description: 'Time-bounded lease granting an organism the right to incarnate and hold repository write authority.';
     displayName: 'Incarnation Lease';
     icon: {
       type: 'blueprint';
@@ -150,20 +169,25 @@ export interface IncarnationLease extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      authorityRecords: $ObjectMetadata.Link<RepositoryAuthority, true>;
-      evolutionGates: $ObjectMetadata.Link<EvolutionGate, true>;
-      identityRecord: $ObjectMetadata.Link<OrganismIdentity, false>;
+      gates: $ObjectMetadata.Link<EvolutionGate, true>;
+      holderOrganism: $ObjectMetadata.Link<OrganismIdentity, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,6 +227,12 @@ export interface IncarnationLease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IssuedAt'
        */
       issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -215,9 +245,15 @@ export interface IncarnationLease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SuccessionSequence'
+       *   display name: 'OntologyVerificationState'
        */
-      successionSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,9 +269,9 @@ export interface IncarnationLease extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Wellbecoming'
+       *   display name: 'WellbecomingScore'
        */
-      wellbecoming: $PropertyDef<'boolean', 'nullable', 'single'>;
+      wellbecomingScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.IncarnationLease';
     status: 'ACTIVE';

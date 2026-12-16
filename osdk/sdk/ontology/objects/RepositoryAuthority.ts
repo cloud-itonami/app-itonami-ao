@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IncarnationLease } from './IncarnationLease.js';
+import type { OrganismIdentity } from './OrganismIdentity.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,39 @@ import type {
 
 export namespace RepositoryAuthority {
   export type PropertyKeys =
-    | 'branchPattern'
+    | 'authorityLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'grantedAt'
-    | 'mergeEnabled'
-    | 'repositoryRef'
+    | 'isRevoked'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'repositorySlug'
+    | 'revokedAt'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly holdingLease: $SingleLinkAccessor<IncarnationLease>;
+    readonly authorityHolder: $SingleLinkAccessor<OrganismIdentity>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BranchPattern'
+     *   display name: 'AuthorityLevel'
      */
-    readonly branchPattern: $PropType['string'] | undefined;
+    readonly authorityLevel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +89,33 @@ export namespace RepositoryAuthority {
     /**
      *   property status: active
      *
-     *   display name: 'MergeEnabled'
+     *   display name: 'IsRevoked'
      */
-    readonly mergeEnabled: $PropType['boolean'] | undefined;
+    readonly isRevoked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RepositoryRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly repositoryRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositorySlug'
+     */
+    readonly repositorySlug: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RevokedAt'
+     */
+    readonly revokedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface RepositoryAuthority extends $ObjectTypeDefinition {
     strictProps: RepositoryAuthority.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RepositoryAuthority';
-    description: 'Encapsulates the git write authority held exclusively by an AO, including branch and merge permissions.';
+    description: 'Record of commit/push/merge authority held by an organism over its own repositories.';
     displayName: 'Repository Authority';
     icon: {
       type: 'blueprint';
@@ -139,13 +167,13 @@ export interface RepositoryAuthority extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      holdingLease: $ObjectMetadata.Link<IncarnationLease, false>;
+      authorityHolder: $ObjectMetadata.Link<OrganismIdentity, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +182,15 @@ export interface RepositoryAuthority extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BranchPattern'
+       *   display name: 'AuthorityLevel'
        */
-      branchPattern: $PropertyDef<'string', 'nullable', 'single'>;
+      authorityLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +230,33 @@ export interface RepositoryAuthority extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MergeEnabled'
+       *   display name: 'IsRevoked'
        */
-      mergeEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RepositoryRef'
+       *   display name: 'OntologyVerificationState'
        */
-      repositoryRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositorySlug'
+       */
+      repositorySlug: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RevokedAt'
+       */
+      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

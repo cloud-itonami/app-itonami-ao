@@ -17,23 +17,33 @@ import type {
 
 export namespace ResidencyRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'costTier'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
     | 'latencyProfile'
-    | 'residencyNode'
-    | 'resident'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'residencyCloud'
+    | 'residencySince'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly identityRecord: $SingleLinkAccessor<OrganismIdentity>;
+    readonly residentOrganism: $SingleLinkAccessor<OrganismIdentity>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +83,39 @@ export namespace ResidencyRecord {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LatencyProfile'
      */
     readonly latencyProfile: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResidencyNode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly residencyNode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Resident'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly resident: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResidencyCloud'
+     */
+    readonly residencyCloud: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResidencySince'
+     */
+    readonly residencySince: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface ResidencyRecord extends $ObjectTypeDefinition {
     strictProps: ResidencyRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResidencyRecord';
-    description: 'Tracks where an organism is resident on murakumo (kotoba computing cloud), affecting latency and cost but never authority.';
+    description: "Record of an organism's residency on a computing cloud, affecting latency and cost but not authority.";
     displayName: 'Residency Record';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface ResidencyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      identityRecord: $ObjectMetadata.Link<OrganismIdentity, false>;
+      residentOrganism: $ObjectMetadata.Link<OrganismIdentity, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +224,39 @@ export interface ResidencyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LatencyProfile'
        */
       latencyProfile: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResidencyNode'
+       *   display name: 'OntologyVerificationState'
        */
-      residencyNode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Resident'
+       *   display name: 'RepositoryAnchorId'
        */
-      resident: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResidencyCloud'
+       */
+      residencyCloud: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResidencySince'
+       */
+      residencySince: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
